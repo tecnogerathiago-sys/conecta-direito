@@ -31,10 +31,18 @@ export const BRAZILIAN_STATES = [
 // enquanto houver vaga.
 export const MAX_INTERESTS_PER_LEAD = 5;
 
-// Integração com o Mercado Pago (assinaturas recorrentes) ligada — hoje
-// usando credenciais TEST-, então nenhuma cobrança real é processada.
-// Trocar pelas credenciais de produção antes de operar com usuários reais.
-export const PAYMENTS_ENABLED = true;
+// Integração com o Mercado Pago (assinaturas). DESLIGADA enquanto o site
+// está em suspensão (ver MAINTENANCE_MODE) — ninguém consegue iniciar
+// cobrança, nem por cartão nem por Pix. Religar junto com a suspensão.
+export const PAYMENTS_ENABLED = false;
+
+// Site em suspensão: com true, src/middleware.ts mostra a página
+// /manutencao no lugar de todas as páginas e responde 503 em todas as
+// APIs (inclusive o cron de renovação Pix, que assim não gera cobrança
+// nova). Só o webhook do Mercado Pago continua aceito, pra registrar
+// algum pagamento antigo que ainda chegue. Pra reabrir o site: false aqui
+// e PAYMENTS_ENABLED = true, e publicar.
+export const MAINTENANCE_MODE = true;
 
 // Número de suporte — usado tanto na seção "Precisa de ajuda?" da landing
 // quanto no botão flutuante do WhatsApp (exibido em todas as páginas).
